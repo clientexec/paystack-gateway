@@ -30,7 +30,7 @@
 
             const currency = '<?php echo $this->Currency; ?>';
         <?php } else { ?>
-            const email = '<?php echo $this->user->getEmail(); ?>';
+            const email = <?php echo json_encode((string) $this->gatewayCustomer->getEmail()); ?>;
             const amount = <?php echo (int) $this->amount; ?>;
             const currency = '<?php echo $this->currency; ?>';
         <?php } ?>

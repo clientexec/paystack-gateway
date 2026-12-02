@@ -139,6 +139,8 @@ class PluginPaystack extends GatewayPlugin
         $this->view->from = $args['from'];
         $this->view->invoiceId = @$args['invoiceId'];
         $this->view->termsConditions = $args['termsConditions'];
+        // The client being charged. On the pay-by-link page this is the invoice owner, not the logged-out visitor
+        $this->view->gatewayCustomer = $this->user;
 
         if ($this->getVariable('Test Mode') == '1') {
             $this->view->publicKey = $this->getVariable('Test Public Key');
